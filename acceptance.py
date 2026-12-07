@@ -46,8 +46,8 @@ def main():
     # print('\nBDAT outbound\n')
     # several_messages_one_session(creds[24], creds[16], 25, creds[16], cred_rec2)
     print('\n\n===== Waiting a few min until UI/DB updated with new logs: =====\n\n')
-    for i in range(5):
-        remaining_time = 5 - i
+    for i in range(2):
+        remaining_time = 2 - i
         print(f"{remaining_time} minute(s) remaining...")
         time.sleep(60)  # 60 seconds = 1 minute
     print('\n\n===== Getting the main cases result =====\n\n')
