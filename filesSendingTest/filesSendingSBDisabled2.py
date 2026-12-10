@@ -36,6 +36,7 @@ def read_csv_to_list(file_path):
 creds = read_csv_to_list(address)
 # SMTP data for script
 host = f'{creds[14]}'
+port = 587
 sender = f'{creds[21]}'
 recipient = f'{creds[16]}'
 body = 'test text'
@@ -80,6 +81,14 @@ def send_sbd():
         message.attach(part1)
         message.attach(part)  # Add attachment to your message and convert it to string
     
-        with smtplib.SMTP(host) as server:
-            server.sendmail(sender, recipient, message.as_string())
+        try:
+            with smtplib.SMTP(host, port) as server:
+                server.sendmail(sender, recipient, message.as_string())
+
+        except smtplib.SMTPException as e:
+            print(f"SMTP error: {e}")
+        except OSError as e:
+            print(f"Network/connection error: {e}")
+
+
 

@@ -1,5 +1,5 @@
 # Replace these variables with your actual Azure SQL Database details
-$creds = Get-Content -Path "C:\Users\apriorit\Desktop\Acceptance\sensitive.csv"
+$creds = Get-Content -Path "C:\Users\vladyslav.kozar\PycharmProjects\Acceptance\sensitive.csv"
 $server = $creds[9]
 $database = $creds[10]
 $username = $creds[11]

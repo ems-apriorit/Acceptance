@@ -34,7 +34,17 @@ def get_ad_token():
         'Cookie': f'fpc={creds[7]}'
     }
 
-    response = requests.request("POST", url, headers=headers, data=payload, files=files)
+    try:
+        response = requests.request("POST", url, headers=headers, data=payload, files=files)
+    except requests.exceptions.ConnectionError as e:
+        print(f"Connection error while requesting AD token: {e}")
+        return None
+    except requests.exceptions.Timeout as e:
+        print(f"Timeout while requesting AD token: {e}")
+        return None
+    except requests.exceptions.RequestException as e:
+        print(f"Request error while requesting AD token: {e}")
+        return None
 
     response_list = response.text.split('"')
     ad_token = response_list[27]
@@ -52,7 +62,18 @@ def internal_user_token(token):
         'Cookie': f'ARRAffinity={creds[27]}'
     }
 
-    response = requests.request("POST", url, headers=headers, data=payload).text
+    try:
+        response = requests.request("POST", url, headers=headers, data=payload).text
+    except requests.exceptions.ConnectionError as e:
+        print(f"Connection error while requesting AD token: {e}")
+        return None
+    except requests.exceptions.Timeout as e:
+        print(f"Timeout while requesting AD token: {e}")
+        return None
+    except requests.exceptions.RequestException as e:
+        print(f"Request error while requesting AD token: {e}")
+        return None
+
     response_list = response.split('"')
     print('Received internal user token')
     return response_list[3]
@@ -71,7 +92,17 @@ def release_email(guid, token):
         'Cookie': f'ARRAffinity={creds[27]}'
     }
 
-    response = requests.request("POST", url, headers=headers, data=payload).text
+    try:
+        response = requests.request("POST", url, headers=headers, data=payload).text
+    except requests.exceptions.ConnectionError as e:
+        print(f"Connection error while requesting AD token: {e}")
+        return None
+    except requests.exceptions.Timeout as e:
+        print(f"Timeout while requesting AD token: {e}")
+        return None
+    except requests.exceptions.RequestException as e:
+        print(f"Request error while requesting AD token: {e}")
+        return None
     return response
 
 
@@ -92,7 +123,17 @@ def release_many(ids, token):
         'Cookie': f'ARRAffinity={creds[27]}'
     }
 
-    response = requests.request("POST", url, headers=headers, data=payload).text
+    try:
+        response = requests.request("POST", url, headers=headers, data=payload).text
+    except requests.exceptions.ConnectionError as e:
+        print(f"Connection error while requesting AD token: {e}")
+        return None
+    except requests.exceptions.Timeout as e:
+        print(f"Timeout while requesting AD token: {e}")
+        return None
+    except requests.exceptions.RequestException as e:
+        print(f"Request error while requesting AD token: {e}")
+        return None
 
     return response
 
@@ -100,12 +141,12 @@ def release_many(ids, token):
 def get_list_and_perform_release(token):
 
     # Testing parameters (comment after testing and push to prod
-    current_time = (datetime.now() - timedelta(hours=3)).strftime("%Y-%m-%d %H:%M:%S")
-    current_time2 = (datetime.now() - timedelta(hours=3, minutes=30)).strftime("%Y-%m-%d %H:%M:%S")
+    # current_time = (datetime.now() - timedelta(hours=3)).strftime("%Y-%m-%d %H:%M:%S")
+    # current_time2 = (datetime.now() - timedelta(hours=3, minutes=30)).strftime("%Y-%m-%d %H:%M:%S")
 
     # Prod parameters
-    # current_time = (datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    # current_time2 = (datetime.now() - timedelta(minutes=30)).strftime("%Y-%m-%d %H:%M:%S")
+    current_time = (datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+    current_time2 = (datetime.now() - timedelta(minutes=30)).strftime("%Y-%m-%d %H:%M:%S")
 
     url1 = f"https://staging2securemail.azurewebsites.net/api/quarantine/emails/?quarantineId=12046&startDate={current_time2}&finishDate={current_time}&direction=In&QuarantineStatus=InQuarantine"
     
@@ -124,11 +165,31 @@ def get_list_and_perform_release(token):
         'Authorization': f'Bearer {token}',
         'Cookie': f'ARRAffinity={creds[27]}'
     }
-    
-    response_in = requests.request("GET", url1, headers=headers1, data=payload1).text
+
+    try:
+        response_in = requests.request("GET", url1, headers=headers1, data=payload1).text
+    except requests.exceptions.ConnectionError as e:
+        print(f"Connection error while requesting AD token: {e}")
+        return None
+    except requests.exceptions.Timeout as e:
+        print(f"Timeout while requesting AD token: {e}")
+        return None
+    except requests.exceptions.RequestException as e:
+        print(f"Request error while requesting AD token: {e}")
+        return None
     print('Received inbound quarantine messages list')
     # print(response_in)
-    response_out = requests.request("GET", url2, headers=headers2, data=payload2).text
+    try:
+        response_out = requests.request("GET", url2, headers=headers2, data=payload2).text
+    except requests.exceptions.ConnectionError as e:
+        print(f"Connection error while requesting AD token: {e}")
+        return None
+    except requests.exceptions.Timeout as e:
+        print(f"Timeout while requesting AD token: {e}")
+        return None
+    except requests.exceptions.RequestException as e:
+        print(f"Request error while requesting AD token: {e}")
+        return None
     print('Received outbound quarantine messages list')
     # print(response_out)
     
