@@ -1,4 +1,4 @@
-$creds = Get-Content -Path "C:\Users\vladyslav.kozar\PycharmProjects\Acceptance\sensitive.csv"
+$creds = Get-Content -Path "C:\Users\apriorit\Desktop\Acceptance\sensitive.csv"
 $port = "587"
 #Send-MailMessage -SmtpServer "$($creds[14])" -Port $port -From "$($creds[22])" -To "$($creds[16])" -Subject " "
 $receiverEmails1 = "$($creds[16])", "$($creds[17])"
