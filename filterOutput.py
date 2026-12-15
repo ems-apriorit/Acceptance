@@ -1,4 +1,5 @@
 import datetime
+from openRelay import open_relay_test
 from config import OTHER_DATA_PATH
 result = fr'{OTHER_DATA_PATH}\acceptance result.txt'
 
@@ -82,6 +83,10 @@ def acceptance_test(data):
     # print(message_list)
 
     # Connection rules processing
+    if open_relay_test():
+        passed.append("(Locked) Open Relay Protection - passed")
+    else:
+        failed.append("(Locked) Open Relay Protection - Failed")
     for key in connectionrules.keys():
         for i in message_list:
             if key in i:

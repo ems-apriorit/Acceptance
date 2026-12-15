@@ -205,13 +205,19 @@ def get_list_and_perform_release(token):
     print(f'Inbound guids to release are:\n{guids_in_final[:3]}\n\nFiltering subjects according to the selected GUIDs')
     
     subjects_in = subject_pattern.findall(response_in)
-    subjects_released_inbound = f'\n\nSubjects released inbound:\nSingle inbound - {subjects_in[0]}\nSeveral released:\n1st - {subjects_in[1]}\n2nd - {subjects_in[2]}\n'
-    
-    release_ids = [guids_in_final[1], guids_in_final[2]]    
-    release_email(guids_in_final[0], token)
-    print('Released one inbound')
-    release_many(release_ids, token)
-    print('Released several')
+    try:
+        subjects_released_inbound = f'\n\nSubjects released inbound:\nSingle inbound - {subjects_in[0]}\nSeveral released:\n1st - {subjects_in[1]}\n2nd - {subjects_in[2]}\n'
+    except IndexError as e:
+        print(f"Nothing to release (empty list). Error: {e}")
+    try:
+        release_ids = [guids_in_final[1], guids_in_final[2]]
+        release_email(guids_in_final[0], token)
+        print('Released one inbound')
+        release_many(release_ids, token)
+        print('Released several')
+    except IndexError as e:
+        print(f"Nothing to release (empty list). Error: {e}")
+
 
     guids_out = guid_pattern.findall(response_out)
     guids_out_final = []
@@ -220,19 +226,19 @@ def get_list_and_perform_release(token):
         if element not in guids_out_final:
             guids_out_final.append(element)
 
-    print(f'Outbound guid to release is:\n\n{guids_out_final[1]}\n')
-    subjects_out = subject_pattern.findall(response_out)
-    subjects_released_outbound = f'\nSubjects released Outbound:\nSingle outbound: {subjects_out[1]}'
-    
-    release_email(guids_out_final[1], token)
-    print('Released one outbound')
-
-    results = f'{subjects_released_inbound}{subjects_released_outbound}'
-    
-    with open(f'{result2}', 'w') as file:
-        file.write(f'Date and time is: {current_time}\n\n')
-        file.write(f'{results}')
-    print('results were written to the file')
+    try:
+        print(f'Outbound guid to release is:\n\n{guids_out_final[1]}\n')
+        subjects_out = subject_pattern.findall(response_out)
+        subjects_released_outbound = f'\nSubjects released Outbound:\nSingle outbound: {subjects_out[1]}'
+        print('Released one outbound')
+        release_email(guids_out_final[1], token)
+        results = f'{subjects_released_inbound}{subjects_released_outbound}'
+        with open(f'{result2}', 'w') as file:
+            file.write(f'Date and time is: {current_time}\n\n')
+            file.write(f'{results}')
+        print('results were written to the file')
+    except IndexError as e:
+        print(f"Nothing to release (empty list). Error: {e}")
 
 
 if __name__ == '__main__':

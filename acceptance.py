@@ -81,7 +81,7 @@ def sb_file_tests():
 
 def menu_call():
     while True:
-        res = input("Select full test or part of test to run:\n1 - full test\n2 - main tests\n3-5 are main + the chosen test\n3 - in one session\n4 - different languages\n5 - file test with sandbox\n").strip()
+        res = input("Select full test or part of test to run:\n1 - full test\n2 - main tests\n3-5 are main + the chosen test\n3 - in one session\n4 - different languages\n5 - file test with sandbox\n\n").strip()
         try:
             result = int(res)
             if 1 <= result <= 5:
