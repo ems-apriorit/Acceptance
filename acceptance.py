@@ -3,6 +3,7 @@
 from config import SENSITIVE_DATA_PATH
 from config import OTHER_DATA_PATH
 import time
+from ccBcc import cc_bcc
 from login import login_get_report
 from filterOutput import acceptance_test, result
 from in_one_session import in_one_session
@@ -33,6 +34,7 @@ def run_powershell_script(script_path):
 
 def main_test():
     print('Sending the main pack of test messages.\n')
+    cc_bcc()
     run_powershell_script(script_path2)
     print('===== Main messages\' pack was sent. =====')
     print('\n===== Waiting a few min until UI/DB updated with new logs: =====')
