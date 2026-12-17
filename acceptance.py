@@ -5,7 +5,7 @@ from config import OTHER_DATA_PATH
 import time
 from ccBcc import cc_bcc
 from login import login_get_report
-from filterOutput import acceptance_test, result
+from filterOutput import acceptance_test
 from in_one_session import in_one_session
 import subprocess
 import sys
@@ -23,6 +23,7 @@ cred_rec2 = [creds[21], creds[22]]
 # Provide the path to your PowerShell script
 script_path1 = fr'{OTHER_DATA_PATH}\dbcommand.ps1'
 script_path2 = fr'{OTHER_DATA_PATH}\acceptance_sending_messages.ps1'
+script_path3 = fr'{OTHER_DATA_PATH}\digesttrigger.ps1'
 
 def run_powershell_script(script_path):
     try:
@@ -48,6 +49,7 @@ def main_test():
         acceptance_test(get_email_report)  # filter report data and write results in file
     except (ConnectionError, TimeoutError) as e:
         print(f"Execution error: {e}")
+    run_powershell_script(script_path3)
     print('\n===== Main test completed =====\n')
 
 
@@ -83,12 +85,12 @@ def sb_file_tests():
 
 def menu_call():
     while True:
-        res = input("Select full test or part of test to run:\n1 - full test\n2 - main tests\n3-5 are main + the chosen test\n3 - in one session\n4 - different languages\n5 - file test with sandbox\n\n").strip()
+        res = input("Select full test or part of test to run:\n1 - full test\n2 - main tests\n3-5 are main + the chosen test\n3 - in one session\n4 - different languages\n5 - file test with sandbox\n6 - exit\n\n").strip()
         try:
             result = int(res)
-            if 1 <= result <= 5:
+            if 1 <= result <= 6:
                 break
-            print("Number must be between 1 and 5 (inclusive). Please try again.")
+            print("Number must be between 1 and 6 (inclusive). Please try again.")
             break
         except ValueError:
             print(f"{res} is not integer, try input again")
@@ -98,6 +100,9 @@ def menu_call():
 
 def main():
     menu_choice = menu_call()
+    if menu_choice == 6:
+        print("Exit option chosen")
+        return
     print('===== Updating customers DB rules and brand. =====\n')
     run_powershell_script(script_path1)
     while True:

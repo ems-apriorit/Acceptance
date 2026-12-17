@@ -31,9 +31,3 @@ def open_relay_test():
         else:
             print(f"Unexpected error happened: {result}")
             return False
-
-# open_relay_test()
-if open_relay_test():
-    print("(Locked) Open Relay Protection - passed")
-else:
-    print("(Locked) Open Relay Protection - Failed")

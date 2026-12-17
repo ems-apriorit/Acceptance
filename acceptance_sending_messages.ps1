@@ -1,4 +1,5 @@
-$creds = Get-Content -Path "C:\Users\apriorit\Desktop\Acceptance\sensitive.csv"
+$credsPath = python -c "from config import SENSITIVE_DATA_PATH; print(SENSITIVE_DATA_PATH)"
+$creds = Get-Content -Path "$credsPath"
 $port = "587"
 #Send-MailMessage -SmtpServer "$($creds[14])" -Port $port -From "$($creds[22])" -To "$($creds[16])" -Subject " "
 $receiverEmails1 = "$($creds[16])", "$($creds[17])"
