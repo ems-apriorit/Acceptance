@@ -24,6 +24,7 @@ cred_rec2 = [creds[21], creds[22]]
 script_path1 = fr'{OTHER_DATA_PATH}\dbcommand.ps1'
 script_path2 = fr'{OTHER_DATA_PATH}\acceptance_sending_messages.ps1'
 script_path3 = fr'{OTHER_DATA_PATH}\digesttrigger.ps1'
+script_path4 = fr'{OTHER_DATA_PATH}\dbcommand2.ps1'
 
 def run_powershell_script(script_path):
     try:
@@ -50,6 +51,7 @@ def main_test():
     except (ConnectionError, TimeoutError) as e:
         print(f"Execution error: {e}")
     run_powershell_script(script_path3)
+    run_powershell_script(script_path4)
     print('\n===== Main test completed =====\n')
 
 
