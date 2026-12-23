@@ -1,5 +1,7 @@
 @echo off
-cd C:\Users\apriorit\Desktop\Acceptance
+for /f "delims=" %%i in ('python -c "from config import SENSITIVE_DATA_PATH; print(SENSITIVE_DATA_PATH)"') do set "credentialsPath=%%i"
+for %%i in ("%credentialsPath%") do cd /d "%%~dpi"
+
 
 :: Run the test
 python acceptance.py

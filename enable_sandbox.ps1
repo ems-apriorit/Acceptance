@@ -1,5 +1,5 @@
-# Replace these variables with your actual Azure SQL Database details
-$creds = Get-Content -Path "C:\Users\apriorit\Desktop\Acceptance\sensitive.csv"
+$credsPath = python -c "from config import SENSITIVE_DATA_PATH; print(SENSITIVE_DATA_PATH)"
+$creds = Get-Content -Path "$credsPath"
 $server = $creds[9]
 $database = $creds[10]
 $username = $creds[11]

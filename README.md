@@ -29,14 +29,7 @@ OTHER_DATA_PATH = r'<put here adddress of the acceptance folder>'
 FILE_SEND_PATH = r'<put here adddress of the acceptance folder>\filesSendingTest\Acceptance>'
 
 
-
-- In all present '*.ps1' files (there are only 3 of them) in the root 'Acceptance' folder find $creds variable and add address that points to the file sensitive.csv
-$creds = Get-Content -Path "C:\Users\<user>\Desktop\Acceptance\sensitive.csv"
-
-
-- 'acceptance.bat' as above, edit 'cd C:\Users\<user>\Desktop\Acceptance' so it points to the 'Acceptance' folder on your PC
-
-- 'acceptance.bat' check that NPP_PATH="C:\Program Files\Notepad++\notepad++.exe" points to the folder with executable of notepad++
+- 'acceptance.bat' check that NPP_PATH="C:\Program Files\Notepad++\notepad++.exe" points to the folder with executable of notepad++ (or your application to run the text file with results in)
 
 - !Not necessary! Copy 'acceptance.bat' to a place where you are comfortable to run the test 
 

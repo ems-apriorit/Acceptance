@@ -7,8 +7,8 @@ address = SENSITIVE_DATA_PATH
 
 def get_system_time_minus_few_minutes():
     five_minutes_ago = datetime.datetime.now() - datetime.timedelta(minutes=10)
-    # five_minutes_ago = datetime.datetime.now() - datetime.timedelta(hours=3, minutes=10) line for local test use
-    #    print(f'{five_minutes_ago}\n')
+    # five_minutes_ago = datetime.datetime.now() - datetime.timedelta(hours=3, minutes=10)    # line for local test use
+    # print(f'{five_minutes_ago}\n')
     return five_minutes_ago.strftime("%Y-%m-%d %H:%M:%S")
 
 """
@@ -34,6 +34,7 @@ def login_get_report():
     creds = read_csv_to_list(address)
     time_to = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     time_from = get_system_time_minus_few_minutes()
+    # print(f"Time from: {time_from}\nTime to: {time_to}\n")
 
     # block for local testing only
     """
